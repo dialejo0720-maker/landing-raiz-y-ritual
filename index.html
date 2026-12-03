@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raíz y Ritual · Método Integral de Sanación Emocional</title>
+<meta name="description" content="El único método que combina 12 cuadernillos terapéuticos con 26 actos de psicomagia para sanar tus heridas desde la mente y soltarlas con el cuerpo. Acceso inmediato.">
+
+<!-- ⚠️ PENDIENTE · Cuando publiques en Netlify te van a dar una dirección
+     tipo  https://raiz-y-ritual.netlify.app
+     Busca "TU-SITIO" en este archivo (aparece 4 veces, todas aquí abajo)
+     y reemplázalo por el nombre real de tu sitio. Sin eso, el preview al
+     compartir por WhatsApp no muestra la imagen. -->
+<link rel="canonical" href="https://TU-SITIO.netlify.app/">
+
+<!-- Ícono de la pestaña del navegador · necesita assets/img/favicon.png -->
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
+
+<!-- Preview al compartir en WhatsApp, Instagram y Facebook · necesita assets/img/og-image.jpg -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Raíz y Ritual">
+<meta property="og:title" content="Raíz y Ritual · Sana desde la raíz, suelta con el ritual">
+<meta property="og:description" content="12 cuadernillos terapéuticos + 26 actos de psicomagia en un solo kit digital. Acceso inmediato por $4.90.">
+<meta property="og:url" content="https://TU-SITIO.netlify.app/">
+<meta property="og:image" content="https://TU-SITIO.netlify.app/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kit digital Raíz y Ritual: cuadernillos terapéuticos y manual de psicomagia">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Raíz y Ritual · Sana desde la raíz, suelta con el ritual">
+<meta name="twitter:description" content="12 cuadernillos terapéuticos + 26 actos de psicomagia en un solo kit digital.">
+<meta name="twitter:image" content="https://TU-SITIO.netlify.app/assets/img/og-image.jpg">
+
+<!-- ══ PÍXEL DE META (Facebook / Instagram) ════════════════════════════
+     Píxel: 963802453145302
+
+     Cada evento se manda DOS veces: desde el navegador (el píxel de
+     siempre) y desde el servidor (la Conversions API). Los dos llevan el
+     mismo identificador, así que Meta los cuenta una sola vez. ¿Para qué
+     duplicarlo? Porque los bloqueadores de anuncios y el iPhone tumban
+     entre el 20% y el 40% de los eventos del navegador; los del servidor
+     no los pueden bloquear.
+
+     El token de la API NO está aquí y no debe estarlo: este archivo lo
+     puede leer cualquiera. Vive en una variable de entorno de Netlify.
+     Ver netlify/functions/meta-capi.js
+     ═══════════════════════════════════════════════════════════════════ -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+
+fbq('init', '963802453145302');
+
+(function () {
+  'use strict';
+
+  function nuevoId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'ev-' + Date.now() + '-' + Math.random().toString(16).slice(2);
+  }
+
+  function leerCookie(nombre) {
+    var m = document.cookie.match('(^|;)\\s*' + nombre + '\\s*=\\s*([^;]+)');
+    return m ? m.pop() : '';
+  }
+
+  /* El píxel escribe la cookie _fbp un instante después de cargar, y esa
+     cookie es lo que le permite a Meta unir el evento del navegador con el
+     del servidor. Esperamos a que aparezca, máximo 2 segundos. */
+  function cuandoHayaCookie(seguir) {
+    var intentos = 0;
+    (function mirar() {
+      if (leerCookie('_fbp') || intentos >= 10) return seguir();
+      intentos++;
+      setTimeout(mirar, 200);
+    })();
+  }
+
+  /* nombre  = 'PageView', 'InitiateCheckout', ...
+     saliendo = true cuando la persona se está yendo de la página (clic en
+     comprar). Ahí usamos sendBeacon, que el navegador entrega aunque la
+     página ya se haya cerrado. */
+  /* Precio del producto. Meta lo necesita para calcular el retorno de cada
+     anuncio; sin valor ni divisa marca el evento como incompleto y no puede
+     optimizar por ingresos. Si cambia el precio, se cambia AQUÍ también. */
+  var PRECIO   = 4.90;
+  var MONEDA   = 'USD';
+  var PRODUCTO = 'Raíz y Ritual — Kit Digital Completo';
+
+  window.rastrear = function (nombre, saliendo) {
+    var id = nuevoId();
+
+    /* Solo los eventos de intención de compra llevan valor. Ponerle precio a
+       un PageView le enseñaría a Meta que cada visita vale $4.90, que es falso
+       y le arruina la optimización. */
+    var datos = {};
+    if (nombre === 'InitiateCheckout' || nombre === 'ViewContent') {
+      datos = {
+        value: PRECIO,
+        currency: MONEDA,
+        content_name: PRODUCTO,
+        content_type: 'product',
+        content_ids: ['raiz-y-ritual']
+      };
+    }
+
+    if (window.fbq) fbq('track', nombre, datos, { eventID: id });
+
+    cuandoHayaCookie(function () {
+      var cuerpo = JSON.stringify({
+        event_name: nombre,
+        event_id: id,
+        event_source_url: location.href,
+        fbp: leerCookie('_fbp'),
+        fbc: leerCookie('_fbc'),
+        custom_data: datos
+      });
+      var url = '/.netlify/functions/meta-capi';
+
+      if (saliendo && navigator.sendBeacon) {
+        navigator.sendBeacon(url, new Blob([cuerpo], { type: 'application/json' }));
+      } else {
+        fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: cuerpo,
+          keepalive: true
+        }).catch(function () { /* si falla, el evento del navegador ya se envió */ });
+      }
+    });
+  };
+
+  // Visita a la página
+  window.rastrear('PageView');
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=963802453145302&ev=PageView&noscript=1" alt=""></noscript>
+
+<style>
+  :root{
+    --bg:#FAF8F5;
+    --bg-alt:#F1ECE4;
+    --primary:#6B4E9E;
+    --primary-dark:#4E3873;
+    --accent:#C99A3E;
+    --ink:#221B2E;
+    --text:#3A3345;
+    --text-soft:#6B6478;
+    --white:#FFFFFF;
+    --line:#E4DCEF;
+    --radius:18px;
+    --shadow:0 20px 40px -20px rgba(76,45,120,.35);
+    /* Curvas de animación · más marcadas que las de CSS por defecto */
+    --ease-out:cubic-bezier(.23,1,.32,1);
+    --ease-in-out:cubic-bezier(.77,0,.175,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Georgia','Iowan Old Style',serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Georgia',serif;color:var(--ink);line-height:1.25;}
+  p{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;}
+  /* height:auto es obligatorio: los <img> llevan atributos width/height
+     (que reservan el espacio y evitan saltos al cargar), y sin esto el
+     navegador conserva esa altura fija y estira la imagen. */
+  img{max-width:100%;height:auto;display:block;}
+  a{text-decoration:none;color:inherit;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px;}
+  .wrap-narrow{max-width:720px;margin:0 auto;padding:0 20px;}
+  .eyebrow{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--primary);
+    display:inline-block;
+    margin-bottom:14px;
+  }
+  section{padding:64px 0;}
+  .center{text-align:center;}
+
+  /* Urgency bar */
+  .urgency{
+    position:sticky;top:0;z-index:50;
+    background:var(--ink);
+    color:#fff;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-size:13.5px;
+    font-weight:600;
+    text-align:center;
+    padding:10px 14px;
+    letter-spacing:.01em;
+  }
+  .urgency span.price{color:var(--accent);}
+  /* Por defecto se ve la versión larga; en celular se cambia (ver el
+     bloque CELULAR al final de esta hoja de estilos). */
+  .urgency .u-corta{display:none;}
+
+  /* Hero */
+  .hero{
+    background:radial-gradient(circle at 20% 0%, #EFE6F7 0%, var(--bg) 55%);
+    padding:56px 0 48px;
+  }
+  .hero h1{
+    font-size:clamp(30px,6vw,48px);
+    margin-bottom:18px;
+  }
+  .hero h1 em{color:var(--primary);font-style:normal;}
+  .hero p.sub{
+    font-size:clamp(16px,2.4vw,19px);
+    color:var(--text-soft);
+    max-width:620px;
+    margin:0 auto 30px;
+  }
+  .cta-btn{
+    display:inline-block;
+    background:var(--primary);
+    color:#fff;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-weight:700;
+    font-size:16.5px;
+    padding:17px 34px;
+    border-radius:999px;
+    box-shadow:var(--shadow);
+    transition:transform .16s var(--ease-out), background .16s ease, box-shadow .16s ease;
+    border:none;
+    cursor:pointer;
+  }
+  /* El hover solo en dispositivos con mouse real: en celular, tocar
+     dispara :hover y deja el botón "pegado" en el estado hover. */
+  @media(hover:hover) and (pointer:fine){
+    .cta-btn:hover{
+      background:var(--primary-dark);
+      transform:translateY(-2px);
+      box-shadow:0 26px 46px -20px rgba(76,45,120,.5);
+    }
+  }
+  /* Feedback al presionar: el botón responde al dedo o al clic */
+  .cta-btn:active{transform:scale(.97);}
+  .cta-btn.big{font-size:18px;padding:20px 40px;}
+  .cta-sub{
+    margin-top:14px;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-size:13px;
+    color:var(--text-soft);
+  }
+  .trust-row{
+    display:flex;flex-wrap:wrap;gap:18px;justify-content:center;
+    margin-top:26px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-size:13px;color:var(--text-soft);font-weight:600;
+  }
+  .trust-row span{display:flex;align-items:center;gap:6px;}
+  .hero-visual{
+    margin:40px auto 0;
+    max-width:560px;
+    aspect-ratio:1/1;
+    border-radius:var(--radius);
+    background:#140D22;
+    box-shadow:0 30px 60px -28px rgba(30,15,60,.65);
+    position:relative;overflow:hidden;
+  }
+
+  /* Pain / agitación */
+  .pain-list{
+    display:grid;grid-template-columns:1fr;gap:14px;margin-top:36px;
+  }
+  .pain-item{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 20px;
+    display:flex;gap:14px;align-items:flex-start;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-size:15.5px;
+  }
+  .pain-item .mark{
+    flex:0 0 auto;width:28px;height:28px;border-radius:50%;
+    background:#F4E3E3;color:#B24444;
+    display:flex;align-items:center;justify-content:center;font-weight:700;
+  }
+  .lede{
+    font-size:clamp(20px,3.2vw,26px);
+    max-width:680px;margin:0 auto 8px;
+    color:var(--ink);
+  }
+
+  /* Giro */
+  /* Sin margen lateral propio: el .wrap que lo envuelve ya trae 20px de
+     cada lado. Al sumarle otros 20px, en celular el texto quedaba
+     encajonado en una columna de apenas 240px. */
+  .giro{
+    background:var(--ink);color:#fff;
+    border-radius:24px;
+    padding:38px 24px;
+    text-align:center;
+  }
+  @media(min-width:700px){ .giro{padding:52px 40px;} }
+  .giro .wrap-narrow{padding:0;}
+  .giro h2{color:#fff;font-size:clamp(22px,4vw,30px);margin-bottom:16px;}
+  .giro p{color:rgba(255,255,255,.82);font-size:16.5px;max-width:600px;margin:0 auto;}
+  .giro .quote-mark{font-size:42px;color:var(--accent);display:block;margin-bottom:6px;}
+
+  /* Testimonios */
+  .testi-card{
+    background:var(--white);
+    border-radius:16px;
+    padding:24px;
+    border:1px solid var(--line);
+    box-shadow:0 10px 30px -22px rgba(76,45,120,.3);
+  }
+  .stars{color:var(--accent);letter-spacing:2px;margin-bottom:10px;font-size:15px;}
+  .testi-card p.quote{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-size:15px;color:var(--text);margin-bottom:16px;
+  }
+  .testi-author{display:flex;align-items:center;gap:10px;}
+  .avatar-circle{
+    width:38px;height:38px;border-radius:50%;
+    background:linear-gradient(135deg,var(--primary),var(--accent));
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-size:14px;
+  }
+  .testi-author .who{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;}
+  .testi-author .who b{display:block;font-size:14px;color:var(--ink);}
+  .testi-author .who span{color:var(--text-soft);}
+
+  /* ══════════════════════════════════════════════════════════
+     CARRUSEL DE TESTIMONIOS
+     El desplazamiento lo hace el navegador con scroll-snap, no
+     JavaScript: se puede arrastrar con el dedo y cada tarjeta
+     queda encajada sola. El JS solo mueve las flechas y los puntos.
+     ══════════════════════════════════════════════════════════ */
+  .carrusel{position:relative;margin-top:36px;}
+  .carrusel-pista{
+    display:flex;gap:18px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    scroll-behavior:smooth;
+    padding:6px 2px 16px;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .carrusel-pista::-webkit-scrollbar{display:none;}
+  .carrusel-pista:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:18px;}
+  /* "start" en vez de "center": la tarjeta encaja al borde izquierdo y
+     asoma un pedazo de la siguiente, que es la señal de que hay más.
+     Además hace exacto el cálculo de en qué punto estamos. */
+  .carrusel-pista > .testi-card{
+    flex:0 0 87%;
+    scroll-snap-align:start;
+    display:flex;flex-direction:column;
+  }
+  /* La cita crece y el autor queda siempre abajo: todas las
+     tarjetas terminan con la misma altura. */
+  .carrusel-pista > .testi-card p.quote{flex:1;}
+
+  .carrusel-btn{
+    position:absolute;top:calc(50% - 8px);
+    transform:translateY(-50%);
+    z-index:5;
+    width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--white);
+    color:var(--primary);
+    font-size:26px;line-height:0;
+    padding:0 0 4px;
+    display:none;align-items:center;justify-content:center;
+    cursor:pointer;
+    box-shadow:0 10px 24px -12px rgba(76,45,120,.55);
+    transition:transform .16s var(--ease-out), background .16s ease, opacity .22s ease;
+  }
+  .carrusel-btn.prev{left:-14px;}
+  .carrusel-btn.next{right:-14px;}
+  .carrusel-btn:active{transform:translateY(-50%) scale(.93);}
+  .carrusel-btn[disabled]{opacity:.3;cursor:default;box-shadow:none;}
+  @media(hover:hover) and (pointer:fine){
+    .carrusel-btn:not([disabled]):hover{background:var(--bg-alt);}
+  }
+  @media(min-width:760px){.carrusel-btn{display:flex;}}
+
+  .carrusel-puntos{display:flex;gap:7px;justify-content:center;margin-top:2px;}
+  .carrusel-puntos button{
+    width:7px;height:7px;padding:0;border:none;border-radius:99px;
+    background:var(--line);cursor:pointer;
+    transition:background .22s ease, width .26s var(--ease-out);
+  }
+  .carrusel-puntos button[aria-current="true"]{background:var(--primary);width:22px;}
+  .carrusel-puntos button:focus-visible{outline:2px solid var(--primary);outline-offset:3px;}
+
+  /* UMP / Mecanismo */
+  .mech-steps{
+    display:grid;grid-template-columns:1fr;gap:16px;margin-top:38px;
+  }
+  .mech-card{
+    background:var(--white);
+    border-radius:16px;
+    padding:22px;
+    border:1px solid var(--line);
+    position:relative;
+  }
+  .mech-num{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-weight:800;font-size:13px;color:var(--accent);
+    letter-spacing:.08em;margin-bottom:8px;display:block;
+  }
+  .mech-card h3{font-size:19px;margin-bottom:8px;}
+  .mech-card p{font-size:14.5px;color:var(--text-soft);}
+  .badge-brand{
+    display:inline-block;background:var(--bg-alt);
+    color:var(--primary-dark);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-weight:800;font-size:13px;letter-spacing:.06em;
+    padding:8px 16px;border-radius:999px;margin-bottom:16px;
+  }
+
+  /* Qué incluye */
+  /* Dos columnas ya desde celular: a una sola, las seis tarjetas sumaban
+     más de 4.000px de scroll y la persona abandonaba antes de ver el
+     precio. En pantalla grande pasan a tres (ver más abajo). */
+  .kit-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px;
+  }
+  .kit-card{
+    background:var(--white);
+    border-radius:16px;border:1px solid var(--line);
+    overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .kit-mock{
+    position:relative;
+    aspect-ratio:3/4;
+    overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    font-size:44px;color:#fff;
+    background:var(--bg-alt);
+  }
+  /* El mockup del Método 12 viene sobre fondo gris de estudio, así que
+     el color de respaldo (el que se ve mientras carga) va a juego. */
+  .kit-mock.core1{background:#E6E6E6;}
+  .kit-mock.core2{background:linear-gradient(145deg,#4E3873,var(--primary));}
+  .kit-mock.b1{background:linear-gradient(145deg,var(--accent),#E0B563);}
+  .kit-mock.b2{background:linear-gradient(145deg,#B8895C,var(--accent));}
+  .kit-mock.b3{background:linear-gradient(145deg,#7C5AA8,#5B3E86);}
+  .kit-mock.b4{background:linear-gradient(145deg,#C99A3E,#A87A2A);}
+  .kit-body{padding:18px 20px;flex:1;}
+  .kit-tag{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.06em;}
+  .kit-card h4{font-size:17px;margin:6px 0 8px;}
+  .kit-card ul{list-style:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13.5px;color:var(--text-soft);}
+  .kit-card ul li{padding-left:18px;position:relative;margin-bottom:4px;}
+  .kit-card ul li::before{content:"✓";position:absolute;left:0;color:var(--primary);font-weight:700;}
+
+  .value-table{
+    margin-top:30px;background:var(--white);border-radius:16px;border:1px solid var(--line);
+    overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  }
+  /* gap + nowrap en el precio: el nombre largo del producto envuelve a
+     dos renglones si hace falta, pero la cifra nunca se parte. */
+  .value-row{display:flex;justify-content:space-between;gap:14px;padding:14px 22px;font-size:14.5px;border-bottom:1px solid var(--line);}
+  .value-row span:last-child{white-space:nowrap;}
+  .value-row:last-child{border-bottom:none;background:var(--bg-alt);font-weight:800;color:var(--ink);}
+  .value-row span.old{color:var(--text-soft);}
+
+  /* Para quién */
+  .who-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:36px;}
+  .who-card{background:var(--white);border-radius:16px;padding:24px;border:1px solid var(--line);}
+  .who-card h4{font-size:16px;margin-bottom:14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+  .who-card ul{list-style:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14.5px;}
+  .who-card ul li{padding:6px 0 6px 26px;position:relative;color:var(--text);}
+  .who-card.yes ul li::before{content:"✓";position:absolute;left:0;color:#2E8B57;font-weight:800;}
+  .who-card.no ul li::before{content:"✕";position:absolute;left:0;color:#B24444;font-weight:800;}
+
+  /* Precio */
+  /* Mismo criterio que .giro: el margen lateral lo pone el .wrap. */
+  .price-section{
+    background:var(--ink);color:#fff;border-radius:28px;
+    padding:42px 20px;text-align:center;
+  }
+  @media(min-width:700px){ .price-section{padding:56px 32px;} }
+  .price-section .eyebrow{color:var(--accent);}
+  .price-section h2{color:#fff;font-size:clamp(24px,4.4vw,32px);margin-bottom:6px;}
+  .price-box{margin:30px auto;max-width:360px;}
+  .price-old{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-size:20px;color:rgba(255,255,255,.5);text-decoration:line-through;margin-bottom:2px;
+  }
+  .price-new{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-size:56px;font-weight:800;color:var(--accent);line-height:1;
+  }
+  .price-new sup{font-size:22px;top:-22px;}
+  .price-note{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;color:rgba(255,255,255,.6);margin-top:6px;}
+  .price-list{
+    text-align:left;max-width:360px;margin:26px auto;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14.5px;
+  }
+  .price-list li{list-style:none;padding:8px 0 8px 26px;position:relative;color:rgba(255,255,255,.88);border-bottom:1px solid rgba(255,255,255,.08);}
+  .price-list li.regalo{color:#fff;font-weight:700;}
+  .price-list li.regalo::before{content:"🎁";}
+  .regalo-banner{max-width:720px;margin:28px auto 22px;}
+  .regalo-banner img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);}
+  .price-list li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800;}
+
+  /* Foto del pack dentro del bloque de precio */
+  .price-grid{
+    display:grid;grid-template-columns:1fr;gap:26px;
+    align-items:center;margin:32px 0 10px;
+  }
+  /* Misma foto cuadrada del hero: los 6 libros sobre el podio */
+  .price-foto{position:relative;max-width:360px;margin:0 auto;}
+  /* Resplandor dorado detrás, para que no flote sobre el fondo oscuro */
+  .price-foto::before{
+    content:"";position:absolute;inset:4% 2%;
+    background:radial-gradient(circle,rgba(201,154,62,.45),transparent 70%);
+    filter:blur(34px);
+  }
+  .price-foto img{
+    position:relative;
+    width:100%;height:auto;border-radius:12px;
+    border:1px solid rgba(201,154,62,.3);
+    box-shadow:0 20px 42px -18px rgba(0,0,0,.85);
+  }
+  @media(min-width:760px){
+    .price-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;text-align:left;}
+    .price-foto{margin:0;max-width:none;}
+    .price-detalle .price-box{margin:0 0 22px;max-width:none;}
+    .price-detalle .price-list{margin:0;max-width:none;}
+  }
+
+  /* Garantía */
+  .guarantee{
+    display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;
+    background:var(--white);border:2px dashed var(--primary);border-radius:20px;
+    padding:40px 24px;margin-top:20px;
+  }
+  .guarantee .seal{
+    width:96px;height:96px;border-radius:50%;
+    background:linear-gradient(145deg,var(--accent),#E0B563);
+    display:flex;align-items:center;justify-content:center;font-size:40px;color:#fff;
+    box-shadow:0 10px 24px -8px rgba(201,154,62,.6);
+  }
+  .guarantee h3{font-size:21px;}
+  .guarantee p{font-size:15px;color:var(--text-soft);max-width:480px;}
+
+  /* FAQ */
+  details{
+    background:var(--white);border:1px solid var(--line);border-radius:12px;
+    padding:16px 20px;margin-bottom:12px;
+  }
+  summary{
+    cursor:pointer;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-size:15.5px;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:"+";font-size:20px;color:var(--primary);}
+  details[open] summary::after{content:"–";}
+  details p{margin-top:12px;font-size:14.5px;color:var(--text-soft);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+
+  /* Footer */
+  footer{
+    padding:44px 0 30px;text-align:center;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-size:12.5px;color:var(--text-soft);
+  }
+  footer a{color:var(--primary);}
+  .disclaimer{max-width:600px;margin:14px auto 0;font-size:12px;color:#9C93AC;}
+
+  /* ══════════════════════════════════════════════════════════
+     VIDEO (Vimeo)
+     ══════════════════════════════════════════════════════════ */
+  .video-section{background:var(--bg-alt);}
+  .video-frame{
+    position:relative;
+    margin:34px auto 0;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    background:#0E0A16;
+  }
+  /* Proporción del video. La real de "Video Mario" es 640x1387
+     (vertical de celular), confirmada con la API de Vimeo.
+     Si subes otro video, cambia la clase en el HTML:
+       .v9 = vertical de celular (el actual)
+       .v  = vertical 9:16
+       .c  = 4:3
+       .h  = 16:9 panorámico */
+  .video-frame.v9{
+    aspect-ratio:640/1387;
+    /* Tres topes a la vez: 320px de ancho, 84% del ancho de pantalla,
+       y 78% de la altura de la ventana. El tope de altura evita que un
+       vertical tan largo tape el botón de compra; el 0.4614 es la
+       proporción del video (640 ÷ 1387) para convertir alto en ancho. */
+    width:min(320px, 84vw, calc(78vh * 0.4614));
+    max-width:100%;
+  }
+  .video-frame.v{aspect-ratio:9/16;max-width:360px;}
+  .video-frame.c{aspect-ratio:4/3;max-width:660px;}
+  .video-frame.h{aspect-ratio:16/9;max-width:760px;}
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .video-note{
+    margin-top:16px;text-align:center;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-size:13px;color:var(--text-soft);
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     BANDAS DE IMAGEN DE AMBIENTE
+     ══════════════════════════════════════════════════════════ */
+  .band{max-width:1100px;margin:0 auto;padding:0 20px;}
+  .band-img{
+    position:relative;
+    aspect-ratio:16/7;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 24px 50px -30px rgba(76,45,120,.5);
+    background:var(--bg-alt);
+  }
+  .band-img img{width:100%;height:100%;object-fit:cover;}
+
+  /* ══════════════════════════════════════════════════════════
+     IMÁGENES REALES · así se ven cuando reemplaces un marcador
+     ══════════════════════════════════════════════════════════ */
+  .hero-visual img,
+  .kit-mock img{width:100%;height:100%;object-fit:cover;display:block;}
+
+  /* ══════════════════════════════════════════════════════════
+     ANIMACIONES
+     Todo cuelga de .js-anim, que el script pone en <html>.
+     Si el JS falla o está desactivado, la página se ve completa
+     y estática — nunca queda contenido invisible.
+     ══════════════════════════════════════════════════════════ */
+
+  /* Aparición al hacer scroll */
+  .js-anim .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .62s var(--ease-out), transform .62s var(--ease-out);
+    will-change:opacity, transform;
+  }
+  .js-anim .reveal.visible{opacity:1;transform:none;will-change:auto;}
+
+  /* Entrada del hero al cargar */
+  @keyframes entrar{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+  .js-anim .hero .eyebrow,
+  .js-anim .hero h1,
+  .js-anim .hero .sub,
+  .js-anim .hero .cta-btn,
+  .js-anim .hero .cta-sub,
+  .js-anim .hero .trust-row,
+  .js-anim .hero .hero-visual{
+    opacity:0;
+    animation:entrar .62s var(--ease-out) forwards;
+  }
+  .js-anim .hero .eyebrow     {animation-delay:.05s;}
+  .js-anim .hero h1           {animation-delay:.12s;}
+  .js-anim .hero .sub         {animation-delay:.20s;}
+  .js-anim .hero .cta-btn     {animation-delay:.28s;}
+  .js-anim .hero .cta-sub     {animation-delay:.34s;}
+  .js-anim .hero .trust-row   {animation-delay:.40s;}
+  .js-anim .hero .hero-visual {animation-delay:.46s;}
+
+  /* Tarjetas del kit · elevación y acercamiento de la portada */
+  .kit-card{transition:transform .34s var(--ease-out), box-shadow .34s var(--ease-out);}
+  .kit-mock img{transition:transform .55s var(--ease-out);}
+  .testi-card,.mech-card{transition:transform .34s var(--ease-out), box-shadow .34s var(--ease-out);}
+  @media(hover:hover) and (pointer:fine){
+    .kit-card:hover{transform:translateY(-7px);box-shadow:0 26px 44px -26px rgba(76,45,120,.55);}
+    .kit-card:hover .kit-mock img{transform:scale(1.055);}
+    .testi-card:hover,.mech-card:hover{transform:translateY(-4px);box-shadow:0 20px 38px -26px rgba(76,45,120,.45);}
+    .value-row{transition:background .2s ease;}
+    .value-row:not(:last-child):hover{background:var(--bg-alt);}
+  }
+
+  /* Acordeón de preguntas · el JS anima la altura */
+  .faq-body{overflow:hidden;}
+  summary::after{transition:transform .22s var(--ease-out);}
+  details[open] summary::after{content:"+";transform:rotate(45deg);}
+  summary:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:4px;}
+
+  /* Botón fijo en celular · aparece al pasar el hero */
+  .cta-fija{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+    background:rgba(250,248,245,.95);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);
+    box-shadow:0 -10px 30px -20px rgba(46,25,80,.55);
+    transform:translateY(115%);
+    transition:transform .34s var(--ease-out);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  }
+  /* visibility saca el botón del recorrido con Tab mientras está oculto */
+  .cta-fija{visibility:hidden;transition:transform .34s var(--ease-out), visibility 0s .34s;}
+  .cta-fija.visible{transform:translateY(0);visibility:visible;transition:transform .34s var(--ease-out), visibility 0s;}
+  .cta-fija .precio{line-height:1.15;}
+  .cta-fija .precio b{display:block;font-size:19px;color:var(--ink);font-weight:800;}
+  .cta-fija .precio span{font-size:11.5px;color:var(--text-soft);}
+  .cta-fija .cta-btn{font-size:14.5px;padding:13px 22px;box-shadow:none;white-space:nowrap;}
+  @media(min-width:760px){.cta-fija{display:none;}}
+
+  @media(min-width:700px){
+    .pain-list{grid-template-columns:1fr 1fr;}
+    .carrusel-pista > .testi-card{flex:0 0 calc(50% - 9px);}
+    .mech-steps{grid-template-columns:1fr 1fr;}
+    .kit-grid{grid-template-columns:1fr 1fr;}
+    .who-grid{grid-template-columns:1fr 1fr;}
+    .who-grid{align-items:start;}
+    section{padding:88px 0;}
+  }
+  @media(min-width:960px){
+    .kit-grid{grid-template-columns:repeat(3,1fr);}
+    .carrusel-pista > .testi-card{flex:0 0 calc(33.333% - 12px);}
+  }
+  /* ══════════════════════════════════════════════════════════
+     CELULAR
+     Todo lo que en pantalla chica quedaba demasiado grande, muy
+     largo o apretado contra los bordes.
+     ══════════════════════════════════════════════════════════ */
+  @media(max-width:560px){
+    /* Barra de oferta: versión corta, para que quepa en un renglón */
+    .urgency{font-size:12.5px;padding:9px 12px;}
+    .urgency .u-larga{display:none;}
+    .urgency .u-corta{display:inline;}
+
+    /* Botones: el texto largo se salía del ancho de la pantalla.
+       Ahora ocupan el ancho disponible con un tope, que además da
+       un área de toque más cómoda. */
+    .cta-btn{font-size:15.5px;padding:16px 24px;}
+    .cta-btn.big{
+      font-size:15.5px;
+      padding:17px 20px;
+      display:block;
+      width:100%;
+      max-width:330px;
+      margin-left:auto;margin-right:auto;
+    }
+
+    /* Menos aire vertical: menos scroll para llegar al precio */
+    section{padding:52px 0;}
+    .hero{padding:40px 0 40px;}
+    .hero-visual{margin-top:30px;}
+
+    /* Textos que se veían demasiado grandes */
+    .lede{font-size:19.5px;}
+    .giro h2{font-size:21px;}
+    .price-new{font-size:46px;}
+    .price-new sup{font-size:19px;top:-18px;}
+    .guarantee{padding:32px 20px;}
+    .guarantee .seal{width:78px;height:78px;font-size:32px;}
+
+    /* Tabla de valores y preguntas, más ajustadas al borde */
+    .value-row{padding:13px 16px;font-size:13.5px;}
+    details{padding:14px 16px;}
+    summary{font-size:14.5px;}
+
+    /* Señales de dolor */
+    .pain-item{padding:15px 16px;font-size:14.5px;}
+
+    /* Tarjetas del kit en dos columnas: tipografía proporcional al
+       ancho de la tarjeta, que ahora es la mitad. */
+    .kit-grid{gap:11px;}
+    .kit-body{padding:12px 12px 14px;}
+    .kit-tag{font-size:10px;letter-spacing:.04em;}
+    .kit-card h4{font-size:14px;margin:5px 0 7px;}
+    .kit-card ul{font-size:11.5px;line-height:1.45;}
+    .kit-card ul li{padding-left:14px;}
+
+    /* Barra fija de compra: cabe entera hasta en pantallas de 320px */
+    .cta-fija{padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px));}
+    .cta-fija .precio b{font-size:17px;}
+    .cta-fija .precio span{font-size:11px;}
+    .cta-fija .cta-btn{font-size:13.5px;padding:12px 16px;}
+
+    .band-img{aspect-ratio:4/3;}
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     ACCESIBILIDAD
+     Si la persona pidió menos movimiento en su sistema operativo,
+     dejamos solo cambios de opacidad y quitamos los desplazamientos.
+     No se elimina todo: la opacidad ayuda a entender qué cambió.
+     ══════════════════════════════════════════════════════════ */
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .js-anim .reveal{transform:none;transition:opacity .28s ease;}
+    .js-anim .hero .eyebrow,
+    .js-anim .hero h1,
+    .js-anim .hero .sub,
+    .js-anim .hero .cta-btn,
+    .js-anim .hero .cta-sub,
+    .js-anim .hero .trust-row,
+    .js-anim .hero .hero-visual{
+      animation:none;opacity:1;transform:none;
+    }
+    .kit-card:hover,.testi-card:hover,.mech-card:hover{transform:none;}
+    .kit-card:hover .kit-mock img{transform:none;}
+    .cta-btn:hover,.cta-btn:active{transform:none;}
+    .cta-fija{transition:opacity .2s ease;}
+  }
+</style>
+<script>
+  /* Corre antes de pintar la página, para que no haya parpadeo.
+     Si la persona pidió menos movimiento, no activamos nada. */
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js-anim');
+  }
+</script>
+</head>
+<body>
+
+<!-- La misma oferta en dos largos: la barra va pegada arriba todo el
+     tiempo, y en celular la versión larga ocupaba tres renglones de
+     pantalla. El CSS muestra una u otra según el ancho. -->
+<div class="urgency">
+  <span class="u-larga">🔥 Oferta de lanzamiento: acceso completo hoy por <span class="price">$4.90 USD</span> (antes $88) · Precio sube pronto</span>
+  <span class="u-corta">🔥 Hoy <span class="price">$4.90</span> · antes $88 · sube pronto</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap center">
+    <span class="eyebrow sans">Método Raíz y Ritual™ · 12 cuadernillos + 26 rituales</span>
+    <h1>Te enseñaron a aguantar.<br>¿Quién te enseñó a <em>cerrar</em>?</h1>
+    <p class="sub">Por eso llevas años con la misma herida con tu mamá, el mismo patrón con tu pareja, la misma voz diciéndote que no eres suficiente. No es falta de fuerza: es un ciclo que nunca se cerró. Raíz y Ritual lo cierra en dos movimientos — lo escribes, y lo sueltas con un acto que el cuerpo reconoce.</p>
+    <a href="#oferta" class="cta-btn">QUIERO SANAR AHORA →</a>
+    <div class="cta-sub">Acceso inmediato · Pago único · Garantía de 7 días</div>
+    <div class="trust-row sans">
+      <span>⚡ Acceso inmediato</span>
+      <span>📱 Celular, tablet y PC</span>
+      <span>🔒 Pago 100% seguro</span>
+    </div>
+    <!-- ══ Mockup del kit ═════════════════════════════════════════════
+         Imagen actual: hero-kit-2.jpg · cuadrada (1200 × 1200).
+         Si algún día la cambias por una que NO sea cuadrada, ajusta
+         arriba, en .hero-visual, el  aspect-ratio  al de la nueva foto
+         (ej. una horizontal de 1000×688 lleva  aspect-ratio:1000/688).
+         ═══════════════════════════════════════════════════════════════ -->
+    <div class="hero-visual">
+      <img src="assets/img/hero-kit-2.jpg" width="1200" height="1200"
+           fetchpriority="high" decoding="async"
+           alt="Los seis materiales del kit Raíz y Ritual sobre un podio iluminado: Método 12, Actos de Psicomagia, Diario de Transformación Emocional, El Lenguaje Simbólico de las Velas, Protocolos SOS Emocional y Palabras de Medicina">
+    </div>
+  </div>
+</section>
+
+<!-- AGITACIÓN -->
+<section>
+  <div class="wrap-narrow center">
+    <p class="lede">Si te identificas con alguna de estas señales, es posible que existan heridas emocionales que aún necesitan sanar.</p>
+  </div>
+  <div class="wrap">
+    <div class="pain-list">
+      <div class="pain-item"><span class="mark">!</span>Repites los mismos patrones con tu pareja, tu expareja o tu familia, sin entender por qué.</div>
+      <div class="pain-item"><span class="mark">!</span>Ya "trabajaste" el tema mentalmente, pero el cuerpo sigue con el mismo nudo y la misma ansiedad.</div>
+      <div class="pain-item"><span class="mark">!</span>Hay vínculos —tu madre, tu padre, un hijo, un amigo— que todavía ocupan espacio en tu corazón.</div>
+      <div class="pain-item"><span class="mark">!</span>Te cuesta poner límites y una voz interior te repite que no eres suficiente.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GIRO -->
+<section>
+  <div class="wrap">
+    <div class="giro">
+      <div class="wrap-narrow">
+        <span class="quote-mark">"</span>
+        <h2>La mente entiende y el cuerpo necesita cerrar el ciclo.</h2>
+        <p>La mayoría de los métodos de sanación te dejan a mitad de camino: o solo reflexionas y escribes (y el cuerpo sigue cargando la emoción), o solo haces un ritual simbólico (sin entender de fondo qué herida estás sanando). <b style="color:#fff">Raíz y Ritual</b> es el primer kit digital que une ambos caminos en un solo proceso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PENDIENTE · banda de imagen de ambiente ════════════════════════
+     Aquí iba ambiente-1.jpg (1400 × 900): manos escribiendo en el
+     cuadernillo con velas encendidas al lado, luz cálida.
+     Esa foto no llegó, así que quité la banda para que la página no
+     quede con un hueco. Cuando la tengas, avísame y la vuelvo a montar.
+     ═══════════════════════════════════════════════════════════════════ -->
+
+<!-- ══ TESTIMONIOS · CARRUSEL ══════════════════════════════════════════
+     ⚠️ IMPORTANTE: estos 7 textos son DE EJEMPLO, no son reales.
+     Reemplázalos por testimonios verdaderos de tus compradores antes
+     de publicar o de pautar. Meta rechaza anuncios por testimonios
+     inventados y Hotmart puede dar de baja el producto.
+     Para agregar o quitar: copia o borra un bloque <article class="testi-card">
+     completo. El carrusel se ajusta solo, no hay que tocar nada más.
+     ════════════════════════════════════════════════════════════════════ -->
+<section id="testimonios">
+  <div class="wrap-narrow center">
+    <span class="eyebrow sans">Historias reales</span>
+    <p class="lede">Lo que dicen quienes ya empezaron a soltar</p>
+  </div>
+  <div class="wrap">
+    <div class="carrusel">
+      <button class="carrusel-btn prev" type="button" aria-label="Ver testimonio anterior">‹</button>
+
+      <div class="carrusel-pista" id="pistaTesti" tabindex="0" role="region"
+           aria-label="Testimonios de personas que usaron el método">
+
+        <article class="testi-card">
+          <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+          <p class="quote">"Había hecho terapia y sentía que ya 'sabía' todo sobre mi herida de abandono. Pero el tercer cuadernillo me hizo escribirle una carta a mi papá que nunca envié, y el acto simbólico de quemarla fue lo que realmente me liberó."</p>
+          <div class="testi-author"><div class="avatar-circle">V</div><div class="who"><b>Valentina M.</b><span>32 años · Bogotá</span></div></div>
+        </article>
+
+        <article class="testi-card">
+          <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+          <p class="quote">"Pensé que ya había sanado a mi expareja, hasta que hice el ritual con las velas. Lloré, pero por fin sentí que cerraba el capítulo. La combinación de escribir y luego actuar simbólicamente hace toda la diferencia."</p>
+          <div class="testi-author"><div class="avatar-circle">C</div><div class="who"><b>Camila R.</b><span>28 años · CDMX</span></div></div>
+        </article>
+
+        <article class="testi-card">
+          <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+          <p class="quote">"Soy psicólogo y aun así estos cuadernillos y los actos simbólicos me removieron algo profundo. La combinación de teoría y ritual es lo que le faltaba a todo lo que había probado antes."</p>
+          <div class="testi-author"><div class="avatar-circle">A</div><div class="who"><b>Andrés L.</b><span>41 años · Medellín</span></div></div>
+        </article>
+
+        <article class="testi-card">
+          <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+          <p class="quote">"El acto simbólico con la vela para sanar la relación con mi hermana cambió cómo la veo hoy. No esperaba llorar tanto, pero necesitaba ese cierre."</p>
+          <div class="testi-author"><div class="avatar-circle">S</div><div class="who"><b>Sofía P.</b><span>35 años · Buenos Aires</span></div></div>
+        </article>
+
+        <article class="testi-card">
+          <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+          <p class="quote">"Después de mi divorcio sentía que no podía avanzar. Escribir primero y luego hacer el ritual de cierre fue lo que me devolvió a mí misma."</p>
+          <div class="testi-author"><div class="avatar-circle">L</div><div class="who"><b>Laura C.</b><span>38 años · Quito</span></div></div>
+        </article>
+
+        <article class="testi-card">
+          <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+          <p class="quote">"Los Protocolos SOS me sacaron de dos crisis de ansiedad. Son cortos y concretos, los tengo guardados en el celular. Es lo que más uso de todo el kit."</p>
+          <div class="testi-author"><div class="avatar-circle">D</div><div class="who"><b>Daniela T.</b><span>26 años · Lima</span></div></div>
+        </article>
+
+        <article class="testi-card">
+          <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+          <p class="quote">"Lo compré por la relación con mi mamá. El cuadernillo del niño interior me hizo ver patrones que llevaba cuarenta años repitiendo sin darme cuenta."</p>
+          <div class="testi-author"><div class="avatar-circle">M</div><div class="who"><b>Mariana G.</b><span>44 años · Santiago</span></div></div>
+        </article>
+
+      </div>
+
+      <button class="carrusel-btn next" type="button" aria-label="Ver testimonio siguiente">›</button>
+    </div>
+    <div class="carrusel-puntos" id="puntosTesti"></div>
+  </div>
+</section>
+
+<!-- UMP / MECANISMO -->
+<section>
+  <div class="wrap-narrow center">
+    <span class="badge-brand">MÉTODO RAÍZ Y RITUAL™</span>
+    <p class="lede">Un sistema de 4 pasos para sanar de verdad</p>
+    <p style="color:var(--text-soft);font-size:15px;" class="sans">Diseñado para que en menos de 15 minutos al día identifiques tu herida, la proceses por escrito y la sueltes con un acto simbólico concreto.</p>
+  </div>
+  <div class="wrap">
+    <div class="mech-steps">
+      <div class="mech-card">
+        <span class="mech-num">PASO 01</span>
+        <h3>🔍 Identifica la herida</h3>
+        <p>Con los cuadernillos de diagnóstico reconoces cuál de las 5 heridas emocionales (rechazo, abandono, traición, humillación, injusticia) está detrás de tu patrón actual.</p>
+      </div>
+      <div class="mech-card">
+        <span class="mech-num">PASO 02</span>
+        <h3>✍️ Escribe y procesa</h3>
+        <p>La escritura terapéutica de los 12 cuadernillos te ayuda a ordenar la emoción, reducir la ansiedad y entender el origen real del bloqueo.</p>
+      </div>
+      <div class="mech-card">
+        <span class="mech-num">PASO 03</span>
+        <h3>🕯️ Realiza el acto simbólico</h3>
+        <p>Eliges el acto de psicomagia correspondiente a tu vínculo —pareja, expareja, padre, madre, hijos, hermanos, amigos o contigo mismo— y lo llevas a la acción física.</p>
+      </div>
+      <div class="mech-card">
+        <span class="mech-num">PASO 04</span>
+        <h3>📓 Registra tu evolución</h3>
+        <p>En el Diario de Transformación Emocional anotas cada avance, para ver con claridad cómo tu proceso se transforma semana a semana.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VIDEO · VIMEO ═══════════════════════════════════════════════════
+     Video actual: "Video Mario" · ID 1215907710 · 640x1387 · 29 seg
+     Es VERTICAL de celular. Medidas confirmadas con la API de Vimeo.
+     Para cambiarlo por otro, reemplaza ese número en la URL del iframe
+     y ajusta la clase del contenedor según la forma del nuevo video:
+       class="video-frame v9"  →  vertical de celular (el actual)
+       class="video-frame v"   →  vertical 9:16
+       class="video-frame c"   →  4:3
+       class="video-frame h"   →  16:9 panorámico
+     ════════════════════════════════════════════════════════════════════ -->
+<section class="video-section">
+  <div class="wrap-narrow center">
+    <span class="eyebrow sans">Un vistazo por dentro</span>
+    <p class="lede">Mira exactamente lo que vas a recibir</p>
+    <p class="sans" style="color:var(--text-soft);font-size:15px;max-width:520px;margin:10px auto 0;">Menos de un minuto recorriendo los 12 cuadernillos, el manual de psicomagia y los bonos.</p>
+  </div>
+  <div class="wrap">
+    <div class="video-frame v9">
+      <iframe
+        src="https://player.vimeo.com/video/1215907710?badge=0&amp;autopause=0&amp;byline=0&amp;portrait=0&amp;title=0"
+        title="Recorrido por el kit Raíz y Ritual"
+        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+        referrerpolicy="strict-origin-when-cross-origin"
+        loading="lazy"
+        allowfullscreen></iframe>
+    </div>
+    <p class="video-note">🔊 Recuerda activar el sonido</p>
+  </div>
+</section>
+
+<!-- QUÉ INCLUYE -->
+<section id="kit">
+  <div class="wrap-narrow center">
+    <span class="eyebrow sans">Tu kit completo</span>
+    <p class="lede">Todo lo que recibes hoy</p>
+  </div>
+  <div class="wrap">
+    <div class="kit-grid">
+      <div class="kit-card">
+        <div class="kit-mock core1">
+          <img src="assets/img/kit-1-cuadernillos-2.jpg" loading="lazy" decoding="async" width="900" height="1200"
+               alt="Caja del Método 12: 12 guías de reconciliación emocional, con las portadas de cada cuadernillo">
+        </div>
+        <div class="kit-body">
+          <span class="kit-tag">Núcleo 1 · Valor $24</span>
+          <h4>Método 12 — Cuadernillos Terapéuticos</h4>
+          <ul><li>12 guías de escritura guiada</li><li>Las 5 heridas emocionales</li><li>Sanación del niño interior</li><li>Kit de citas contigo mismo</li></ul>
+        </div>
+      </div>
+      <div class="kit-card">
+        <div class="kit-mock core2">
+          <img src="assets/img/kit-2-psicomagia.jpg" loading="lazy" decoding="async" width="420" height="606"
+               alt="Portada del manual Actos de Psicomagia: 26 actos para transformar tu realidad desde el alma">
+        </div>
+        <div class="kit-body">
+          <span class="kit-tag">Núcleo 2 · Valor $27</span>
+          <h4>Manual de 26 Actos de Psicomagia</h4>
+          <ul><li>+60 páginas, paso a paso</li><li>Actos para pareja, familia y contigo</li><li>Materiales sencillos</li><li>Interpretación simbólica</li></ul>
+        </div>
+      </div>
+      <div class="kit-card">
+        <div class="kit-mock b1">
+          <img src="assets/img/kit-3-diario.jpg" loading="lazy" decoding="async" width="385" height="582"
+               alt="Portada del Diario de Transformación Emocional, bitácora de seguimiento de tus actos de psicomagia">
+        </div>
+        <div class="kit-body">
+          <span class="kit-tag">Bono 1 · Valor $9</span>
+          <h4>Diario de Transformación Emocional</h4>
+          <ul><li>Bitácora de tu proceso</li><li>Registro de cada acto y cuadernillo</li><li>Espacio de reflexión</li></ul>
+        </div>
+      </div>
+      <div class="kit-card">
+        <div class="kit-mock b2">
+          <img src="assets/img/kit-4-velas.jpg" loading="lazy" decoding="async" width="419" height="585"
+               alt="Portada de El Lenguaje Simbólico de las Velas, guía práctica de colores y su significado emocional">
+        </div>
+        <div class="kit-body">
+          <span class="kit-tag">Bono 2 · Valor $9</span>
+          <h4>El Lenguaje Simbólico de las Velas</h4>
+          <ul><li>Colores y su significado</li><li>Cuándo usar cada vela</li><li>Complemento de cada acto</li></ul>
+        </div>
+      </div>
+      <div class="kit-card">
+        <div class="kit-mock b3">
+          <img src="assets/img/kit-5-sos.jpg" loading="lazy" decoding="async" width="700" height="875"
+               alt="Portada de Protocolos SOS Emocional, herramientas rápidas para momentos de crisis y ansiedad">
+        </div>
+        <div class="kit-body">
+          <span class="kit-tag">Bono 3 · Valor $12</span>
+          <h4>Protocolos SOS Emocional</h4>
+          <ul><li>Herramientas para crisis y ansiedad</li><li>Uso inmediato</li><li>Guía rápida de bolsillo</li></ul>
+        </div>
+      </div>
+      <div class="kit-card">
+        <div class="kit-mock b4">
+          <img src="assets/img/kit-6-palabras.jpg" loading="lazy" decoding="async" width="700" height="1050"
+               alt="Portada de Palabras de Medicina, frases sanadoras para el alma">
+        </div>
+        <div class="kit-body">
+          <span class="kit-tag">Regalo especial · Valor $7</span>
+          <h4>Palabras de Medicina</h4>
+          <ul><li>Frases sanadoras para el día a día</li><li>Lectura breve y consciente</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="value-table sans">
+      <div class="value-row"><span>Método 12 — Cuadernillos Terapéuticos</span><span class="old">$24</span></div>
+      <div class="value-row"><span>Manual de 26 Actos de Psicomagia</span><span class="old">$27</span></div>
+      <div class="value-row"><span>Diario de Transformación Emocional</span><span class="old">$9</span></div>
+      <div class="value-row"><span>El Lenguaje Simbólico de las Velas</span><span class="old">$9</span></div>
+      <div class="value-row"><span>Protocolos SOS Emocional</span><span class="old">$12</span></div>
+      <div class="value-row"><span>Palabras de Medicina</span><span class="old">$7</span></div>
+      <div class="value-row"><span>🎁 Regalo: 2 actos guiados en audio con la voz de Mario Rivera (con papá y con mamá)</span><span class="old">Incluido</span></div>
+      <div class="value-row"><span>Valor total hoy</span><span>$88 → $4.90</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUIÉN -->
+<section>
+  <div class="wrap-narrow center">
+    <span class="eyebrow sans">¿Es para ti?</span>
+    <p class="lede">Antes de decidir, sé honesto contigo</p>
+  </div>
+  <div class="wrap">
+    <div class="who-grid">
+      <div class="who-card yes">
+        <h4>✅ Este kit es para ti si...</h4>
+        <ul>
+          <li>Quieres sanar vínculos con pareja, expareja, padres, hijos, hermanos o amigos.</li>
+          <li>Prefieres un proceso guiado, a tu ritmo, desde casa.</li>
+          <li>Te sientes cómoda combinando escritura reflexiva con símbolos y rituales.</li>
+          <li>Buscas una alternativa accesible a terapias largas o costosas.</li>
+          <li>Estás lista para actuar, no solo para leer.</li>
+        </ul>
+      </div>
+      <div class="who-card no">
+        <h4>🚫 Este kit no es para ti si...</h4>
+        <ul>
+          <li>Buscas una solución mágica sin ningún compromiso de tu parte.</li>
+          <li>Estás atravesando una crisis grave que requiere acompañamiento profesional inmediato.</li>
+          <li>No estás dispuesta a dedicar al menos 15 minutos al día a tu proceso.</li>
+          <li>Esperas resultados sin escribir ni actuar.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PENDIENTE · banda de imagen de ambiente ════════════════════════
+     Aquí iba ambiente-2.jpg (1400 × 900): el kit sobre una mesa con las
+     velas ya apagadas, o alguien en paz después del ritual.
+     Misma situación que la anterior: falta la foto.
+     ═══════════════════════════════════════════════════════════════════ -->
+
+<!-- PRECIO -->
+<section id="oferta">
+  <div class="wrap">
+    <div class="price-section">
+      <span class="eyebrow sans">Oferta de lanzamiento</span>
+      <h2>Raíz y Ritual — Kit Digital Completo</h2>
+      <p class="sans" style="color:rgba(255,255,255,.75);max-width:480px;margin:0 auto;">Hoy puedes obtener el método completo (12 cuadernillos + 26 actos de psicomagia + bonos) por una fracción de su valor real.</p>
+      <!-- En celular se apila: foto arriba, precio abajo.
+           Desde 760px se pone en dos columnas. -->
+      <div class="price-grid">
+        <div class="price-foto">
+          <img src="assets/img/hero-kit-2.jpg" width="1200" height="1200"
+               loading="lazy" decoding="async"
+               alt="Kit completo Raíz y Ritual: los seis materiales digitales que recibes al comprar">
+        </div>
+        <div class="price-detalle">
+          <div class="price-box">
+            <div class="price-old">$88 USD</div>
+            <div class="price-new"><sup>$</sup>4.90</div>
+            <div class="price-note">Pago único · Acceso de por vida</div>
+          </div>
+          <ul class="price-list">
+            <li>12 cuadernillos terapéuticos en PDF</li>
+            <li>Manual de 26 actos de psicomagia (+60 páginas)</li>
+            <li>Diario de Transformación Emocional</li>
+            <li>El Lenguaje Simbólico de las Velas</li>
+            <li>Protocolos SOS Emocional</li>
+            <li>Palabras de Medicina</li>
+            <li class="regalo">Regalo: 2 actos simbólicos guiados en audio con la voz de Mario Rivera (con papá y con mamá)</li>
+            <li>Descarga inmediata tras el pago</li>
+            <li>Compatible con celular, tablet y PC</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Regalo nuevo (dic 2026): 2 actos guiados en audio -->
+      <div class="regalo-banner">
+        <img src="assets/img/regalo-audios.jpg" width="1200" height="400" loading="lazy" decoding="async"
+             alt="Regalo incluido: 2 actos guiados en audio con la voz de Mario Rivera para reconciliarte con papá y con mamá">
+      </div>
+      <!-- Botón de compra real · va directo al checkout de Hotmart -->
+      <a href="https://pay.hotmart.com/F107047685P?off=vdljmi8h&amp;checkoutMode=10" class="cta-btn big">COMPRAR AHORA →</a>
+      <div class="cta-sub" style="color:rgba(255,255,255,.6);">🔒 Pago 100% seguro con Hotmart · Garantía de 7 días</div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTÍA -->
+<section>
+  <div class="wrap-narrow">
+    <div class="guarantee">
+      <div class="seal">🛡️</div>
+      <h3>Garantía de 7 días, sin riesgo</h3>
+      <p class="sans">Si en los primeros 7 días sientes que Raíz y Ritual no es para ti, escríbenos y te devolvemos el 100% de tu dinero. Sin trámites complicados, sin preguntas incómodas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap-narrow">
+    <div class="center" style="margin-bottom:30px;">
+      <span class="eyebrow sans">Dudas frecuentes</span>
+      <p class="lede">Resolvemos tus preguntas</p>
+    </div>
+    <details>
+      <summary>¿Es un producto físico?</summary>
+      <p>No. Es un kit 100% digital: recibes todos los archivos en PDF para descargar y consultar cuando quieras.</p>
+    </details>
+    <details>
+      <summary>¿Necesito experiencia previa en terapia o psicomagia?</summary>
+      <p>No. Cada cuadernillo y cada acto están explicados paso a paso, con materiales sencillos que ya tienes en casa.</p>
+    </details>
+    <details>
+      <summary>¿Cuánto tiempo toma completar el método?</summary>
+      <p>Puedes avanzar a tu propio ritmo. La mayoría de las personas dedican entre 15 y 20 minutos al día y completan el proceso en 6 a 8 semanas.</p>
+    </details>
+    <details>
+      <summary>¿Cómo recibo el kit?</summary>
+      <p>Inmediatamente después del pago, a través de Hotmart, recibirás un correo con el acceso a la descarga de todos los materiales.</p>
+    </details>
+    <details>
+      <summary>¿Es un pago único o una suscripción?</summary>
+      <p>Es un pago único de $4.90 USD. No hay cobros recurrentes ni suscripciones ocultas.</p>
+    </details>
+    <details>
+      <summary>¿Y si siento que no es para mí?</summary>
+      <p>Tienes 7 días de garantía incondicional. Si no sientes que te sirve, te devolvemos el 100% de tu dinero.</p>
+    </details>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section>
+  <div class="wrap-narrow center">
+    <span class="quote-mark" style="color:var(--primary);">"</span>
+    <p class="lede" style="max-width:560px;">Hoy puedes elegir seguir cargando lo mismo... o empezar a soltar, con la mente y con el cuerpo.</p>
+    <p class="sans" style="color:var(--text-soft);margin-bottom:26px;">No tienes que esperar a tocar fondo para sanar. Raíz y Ritual te acompaña paso a paso hasta que vuelvas a sentirte en paz contigo y con tus vínculos.</p>
+    <!-- Este botón NO va al checkout: sube al bloque de precio, donde
+         la persona ve la oferta completa y ahí sí compra. -->
+    <a href="#oferta" class="cta-btn big">QUIERO EMPEZAR MI SANACIÓN →</a>
+    <div class="cta-sub">Pago seguro vía Hotmart · Acceso inmediato · Garantía de 7 días</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Raíz y Ritual · Método Integral de Sanación Emocional · Todos los derechos reservados.</p>
+    <p style="margin-top:8px;"><a href="#">Política de privacidad</a> · <a href="#">Términos</a> · <a href="#">Contacto</a></p>
+    <p class="disclaimer">Este contenido tiene fines simbólicos, educativos y de reflexión personal. No sustituye acompañamiento psicológico profesional ni tratamiento médico.</p>
+  </div>
+</footer>
+
+<!-- Botón fijo · solo en celular, aparece al pasar el hero -->
+<div class="cta-fija" id="ctaFija">
+  <div class="precio">
+    <b>$4.90 USD</b>
+    <span>antes $88 · pago único</span>
+  </div>
+  <a href="#oferta" class="cta-btn">QUIERO EL KIT</a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ═══════════════════════════════════════════════════════════
+     1 · APARICIÓN AL HACER SCROLL
+     Los elementos suben 18px y aparecen cuando entran en pantalla.
+     Se usa IntersectionObserver, no el evento scroll: el navegador
+     avisa solo cuando hace falta, sin recalcular en cada píxel.
+     ═══════════════════════════════════════════════════════════ */
+
+  // Elementos sueltos
+  var sueltos = [
+    '.giro', '.value-table', '.price-section', '.guarantee', '.video-frame',
+    // El carrusel entra como un bloque: si animara tarjeta por tarjeta,
+    // las que están fuera de pantalla aparecerían recién al deslizar.
+    '.carrusel',
+    'section > .wrap-narrow.center', 'section > .wrap-narrow > .center'
+  ];
+
+  // Grupos: entran en cascada, uno detrás de otro
+  var enCascada = [
+    '.pain-list > .pain-item',
+    '.mech-steps > .mech-card',
+    '.kit-grid > .kit-card',
+    '.who-grid > .who-card',
+    '.wrap-narrow > details'
+  ];
+
+  function preparar(el, retraso) {
+    if (el.classList.contains('reveal')) return;
+    el.classList.add('reveal');
+    if (retraso) el.style.transitionDelay = retraso + 'ms';
+  }
+
+  sueltos.forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el) { preparar(el, 0); });
+  });
+
+  enCascada.forEach(function (sel) {
+    var porPadre = new Map();
+    document.querySelectorAll(sel).forEach(function (el) {
+      var hermanos = porPadre.get(el.parentNode) || 0;
+      porPadre.set(el.parentNode, hermanos + 1);
+      // 65ms entre cada uno, con tope de 320ms para que no se sienta lento
+      preparar(el, Math.min(hermanos * 65, 320));
+    });
+  });
+
+  var vigia = new IntersectionObserver(function (entradas, obs) {
+    entradas.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('visible');
+      obs.unobserve(e.target);          // una sola vez: no re-anima al volver a subir
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+
+  document.querySelectorAll('.reveal').forEach(function (el) { vigia.observe(el); });
+
+  /* ═══════════════════════════════════════════════════════════
+     2 · ACORDEÓN DE PREGUNTAS CON ALTURA ANIMADA
+     <details> abre y cierra de golpe por defecto. Aquí animamos
+     la altura y retrasamos el cierre hasta que termine.
+     ═══════════════════════════════════════════════════════════ */
+
+  document.querySelectorAll('details').forEach(function (det) {
+    var resumen = det.querySelector('summary');
+    if (!resumen) return;
+
+    // Envolvemos el contenido para poder animar su altura
+    var cuerpo = document.createElement('div');
+    cuerpo.className = 'faq-body';
+    while (resumen.nextSibling) cuerpo.appendChild(resumen.nextSibling);
+    det.appendChild(cuerpo);
+
+    var animando = false;
+
+    resumen.addEventListener('click', function (e) {
+      if (menosMovimiento || !cuerpo.animate) return;   // comportamiento normal
+      e.preventDefault();
+      if (animando) return;
+      animando = true;
+
+      var alto = cuerpo.scrollHeight;
+
+      if (!det.open) {
+        det.open = true;
+        cuerpo.animate(
+          [{ height: '0px', opacity: 0 }, { height: alto + 'px', opacity: 1 }],
+          { duration: 260, easing: 'cubic-bezier(.23,1,.32,1)' }
+        ).onfinish = function () { animando = false; };
+      } else {
+        // Cerrar más rápido que abrir: el sistema responde, no delibera
+        cuerpo.animate(
+          [{ height: alto + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+          { duration: 190, easing: 'cubic-bezier(.23,1,.32,1)' }
+        ).onfinish = function () { det.open = false; animando = false; };
+      }
+    });
+  });
+
+  /* ═══════════════════════════════════════════════════════════
+     3 · CARRUSEL DE TESTIMONIOS
+     El navegador hace el desplazamiento con scroll-snap. Aquí solo
+     conectamos las flechas y los puntos, y los mantenemos en sincronía
+     cuando la persona arrastra con el dedo.
+     ═══════════════════════════════════════════════════════════ */
+
+  var pista = document.getElementById('pistaTesti');
+
+  if (pista) {
+    var puntos    = document.getElementById('puntosTesti');
+    var tarjetas  = Array.prototype.slice.call(pista.children);
+    var anterior  = document.querySelector('.carrusel-btn.prev');
+    var siguiente = document.querySelector('.carrusel-btn.next');
+
+    // Cuántas tarjetas se ven a la vez (cambia con el ancho de pantalla)
+    function visibles() {
+      if (!tarjetas.length) return 1;
+      return Math.max(1, Math.round(pista.clientWidth / tarjetas[0].offsetWidth));
+    }
+    function ultimaPagina() {
+      return Math.max(0, tarjetas.length - visibles());
+    }
+    function paginaActual() {
+      if (!tarjetas.length) return 0;
+      var paso = tarjetas[0].offsetWidth + 18;   // ancho + separación
+      return Math.min(ultimaPagina(), Math.round(pista.scrollLeft / paso));
+    }
+
+    // Puntos indicadores: uno por posición alcanzable
+    function dibujarPuntos() {
+      puntos.innerHTML = '';
+      var total = ultimaPagina() + 1;
+      if (total < 2) return;                     // con una sola vista, sobran
+      for (var i = 0; i < total; i++) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Ir al testimonio ' + (i + 1));
+        b.addEventListener('click', (function (idx) {
+          return function () { irA(idx); };
+        })(i));
+        puntos.appendChild(b);
+      }
+    }
+
+    function irA(indice) {
+      if (!tarjetas.length) return;
+      var paso = tarjetas[0].offsetWidth + 18;
+      pista.scrollTo({
+        left: indice * paso,
+        behavior: menosMovimiento ? 'auto' : 'smooth'
+      });
+    }
+
+    function refrescarControles() {
+      var actual = paginaActual();
+      var ultima = ultimaPagina();
+
+      if (anterior)  anterior.disabled  = actual <= 0;
+      if (siguiente) siguiente.disabled = actual >= ultima;
+
+      Array.prototype.forEach.call(puntos.children, function (b, i) {
+        if (i === actual) b.setAttribute('aria-current', 'true');
+        else              b.removeAttribute('aria-current');
+      });
+    }
+
+    if (anterior)  anterior.addEventListener('click',  function () { irA(paginaActual() - 1); });
+    if (siguiente) siguiente.addEventListener('click', function () { irA(paginaActual() + 1); });
+
+    // Flechas del teclado cuando el carrusel tiene el foco
+    pista.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); irA(paginaActual() + 1); }
+      if (e.key === 'ArrowLeft')  { e.preventDefault(); irA(paginaActual() - 1); }
+    });
+
+    // Al arrastrar con el dedo, actualizamos los controles.
+    // requestAnimationFrame evita recalcular en cada píxel de scroll.
+    var pendiente = false;
+    pista.addEventListener('scroll', function () {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(function () {
+        refrescarControles();
+        pendiente = false;
+      });
+    }, { passive: true });
+
+    var reajuste;
+    window.addEventListener('resize', function () {
+      clearTimeout(reajuste);
+      reajuste = setTimeout(function () {
+        dibujarPuntos();
+        refrescarControles();
+      }, 150);
+    });
+
+    dibujarPuntos();
+    refrescarControles();
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     4 · BOTÓN FIJO EN CELULAR
+     Aparece cuando el hero sale de pantalla y se esconde al llegar
+     a la sección de precio, para no tapar el botón real.
+     ═══════════════════════════════════════════════════════════ */
+
+  var barra  = document.getElementById('ctaFija');
+  var hero   = document.querySelector('.hero');
+  var oferta = document.getElementById('oferta');
+
+  if (barra && hero && oferta) {
+    var heroFuera = false, ofertaALaVista = false;
+
+    function refrescar() {
+      barra.classList.toggle('visible', heroFuera && !ofertaALaVista);
+    }
+
+    new IntersectionObserver(function (es) {
+      heroFuera = !es[0].isIntersecting;
+      refrescar();
+    }, { threshold: 0 }).observe(hero);
+
+    new IntersectionObserver(function (es) {
+      ofertaALaVista = es[0].isIntersecting;
+      refrescar();
+    }, { threshold: 0 }).observe(oferta);
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     5 · EVENTO DE COMPRA INICIADA
+     Cuando alguien toca el botón que lleva a Hotmart, le avisamos a
+     Meta. Es la señal que usa el algoritmo para buscar más personas
+     parecidas a las que sí llegan al checkout.
+     La compra en sí la reporta Hotmart, no esta página.
+     ═══════════════════════════════════════════════════════════ */
+
+  /* Lector de cookies propio: el del <head> vive dentro de otra función
+     y no llega hasta aquí. */
+  function galleta(nombre) {
+    var m = document.cookie.match('(^|;)\s*' + nombre + '\s*=\s*([^;]+)');
+    return m ? m.pop() : '';
+  }
+
+  /* Pasa el identificador del clic de Meta al checkout de Hotmart.
+
+     Sin esto la cadena se rompe: la persona llega desde el anuncio con
+     ?fbclid=... en la URL, pero al saltar a pay.hotmart.com ese dato se queda
+     atrás. El píxel de Meta que corre dentro de la página de Hotmart lee el
+     fbclid de SU PROPIA URL para construir la cookie _fbc; si no lo encuentra,
+     la compra queda registrada sin origen y Meta no la puede atribuir a
+     ninguna campaña. Ese es el motivo clásico de "vendí 10 y el administrador
+     de anuncios me muestra 1". */
+  function pasarOrigenAlCheckout(enlace) {
+    var fbclid = '';
+
+    // 1) De la URL actual, si acaba de llegar del anuncio
+    var m = location.search.match(/[?&]fbclid=([^&]+)/);
+    if (m) fbclid = decodeURIComponent(m[1]);
+
+    // 2) Si no, de la cookie _fbc, con formato  fb.1.<hora>.<fbclid>
+    if (!fbclid) {
+      var fbc = galleta('_fbc');
+      if (fbc) {
+        var partes = fbc.split('.');
+        if (partes.length >= 4) fbclid = partes.slice(3).join('.');
+      }
+    }
+
+    if (!fbclid) return;                                // visita sin anuncio
+    if (enlace.href.indexOf('fbclid=') !== -1) return;  // ya lo lleva
+
+    enlace.href += (enlace.href.indexOf('?') === -1 ? '?' : '&') +
+                   'fbclid=' + encodeURIComponent(fbclid);
+  }
+
+  document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function (boton) {
+    boton.addEventListener('click', function () {
+      pasarOrigenAlCheckout(this);
+      if (window.rastrear) window.rastrear('InitiateCheckout', true);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

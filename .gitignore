@@ -1,0 +1,16 @@
+# Solo se sube la landing. Todo lo demás de esta carpeta queda fuera.
+/*
+!/.gitignore
+!/README.md
+!/index.html
+!/netlify.toml
+!/netlify/
+!/assets/
+/assets/LEEME.md
+/assets/img/originales/
+/assets/video/
+
+# Por si acaso
+.env
+.env.*
+.netlify/

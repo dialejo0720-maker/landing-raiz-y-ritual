@@ -1,0 +1,48 @@
+# Configuración de Netlify para Raíz y Ritual
+# No hay que compilar nada: es un HTML suelto, se publica tal cual.
+
+[build]
+  publish = "."
+  command = ""
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# ── Eventos de Meta desde el servidor ───────────────────────────────
+# La función netlify/functions/meta-capi.js reenvía a Meta las visitas
+# y los clics de compra. Necesita UNA variable de entorno, que se pone
+# en el panel de Netlify (NO en este archivo, que es público):
+#   Site configuration → Environment variables
+#     META_CAPI_TOKEN = el token largo que empieza por EAAbr9cva...
+[functions]
+  directory = "netlify/functions"
+
+# ── Caché ───────────────────────────────────────────────────────────
+# Las imágenes no cambian nunca, así que el navegador puede guardarlas
+# un año. Si algún día reemplazas una, cámbiale el nombre del archivo
+# (ej. hero-kit-2.jpg) para que el navegador descargue la nueva.
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# El HTML sí puede cambiar, así que se revisa en cada visita.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# ── Seguridad básica ────────────────────────────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+# ── Nota sobre la carpeta de originales ─────────────────────────────
+# assets/img/originales/ pesa 6.5 MB y la página no la usa: son tus
+# archivos fuente. Nadie los va a descargar (no están enlazados), pero
+# quedan accesibles si alguien adivina la URL. Si prefieres que no se
+# suban, saca esa carpeta del proyecto antes de publicar.
