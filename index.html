@@ -1241,10 +1241,17 @@ fbq('init', '963802453145302');
           </ul>
         </div>
       </div>
-      <!-- Regalo nuevo (dic 2026): 2 actos guiados en audio -->
+      <!-- Regalo nuevo (dic 2026): 2 actos guiados en audio
+           En celular (≤700px) se sirve un recorte propio, pensado para
+           pantalla angosta; en pantallas más grandes se ve el banner
+           horizontal de siempre. Falta subir regalo-audios-celular.jpg
+           a assets/img/ — en cuanto esté, esto queda funcionando solo. -->
       <div class="regalo-banner">
-        <img src="assets/img/regalo-audios.jpg" width="1200" height="400" loading="lazy" decoding="async"
-             alt="Regalo incluido: 2 actos guiados en audio con la voz de Mario Rivera para reconciliarte con papá y con mamá">
+        <picture>
+          <source media="(max-width:700px)" srcset="assets/img/regalo-audios-celular.jpg">
+          <img src="assets/img/regalo-audios.jpg" width="1200" height="400" loading="lazy" decoding="async"
+               alt="Regalo incluido: 2 actos guiados en audio con la voz de Mario Rivera para reconciliarte con papá y con mamá">
+        </picture>
       </div>
       <!-- Botón de compra real · va directo al checkout de Hotmart -->
       <a href="https://pay.hotmart.com/F107047685P?off=vdljmi8h&amp;checkoutMode=10" class="cta-btn big">COMPRAR AHORA →</a>
