@@ -14,3 +14,6 @@
 .env
 .env.*
 .netlify/
+/assets/img/hero-kit.jpg
+/assets/img/hero-kit-completo.jpg
+/assets/img/kit-1-cuadernillos.jpg

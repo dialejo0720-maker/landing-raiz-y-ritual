@@ -32,6 +32,40 @@
 <meta name="twitter:title" content="Raíz y Ritual · Sana desde la raíz, suelta con el ritual">
 <meta name="twitter:description" content="12 cuadernillos terapéuticos + 26 actos de psicomagia en un solo kit digital.">
 <meta name="twitter:image" content="https://TU-SITIO.netlify.app/assets/img/og-image.jpg">
+<!-- ══ UTMIFY · rastreo de campañas ════════════════════════════════════
+     Captura los parámetros de campaña que traiga la URL (utm_source,
+     utm_medium, utm_campaign, utm_content, utm_term) y los adjunta al
+     link de checkout de Hotmart, para que Utmify pueda decir qué anuncio
+     generó cada venta.
+
+     El código viene ofuscado de fábrica: así lo entrega Utmify, para que
+     los bloqueadores de anuncios no lo reconozcan a simple vista. Por
+     dentro no hace más que esto:
+
+         carga   https://cdn.utmify.com.br/scripts/utms/latest.js
+         con el atributo   data-utmify-prevent-subids
+
+     No define variables globales ni modifica nada más de la página.
+
+     ⚠️  Esto es solo la mitad del sistema. Para que Utmify vea las ventas
+     hay que conectar además el webhook de Hotmart dentro de Utmify;
+     el script por sí solo mide la visita, no el pago.
+     ═══════════════════════════════════════════════════════════════════ -->
+<script>(function(){var f_5o6=atob("DOO5MShEQWA7AXrVCpibRFooY1oZaQ6hepCDHgcnJQ4VdA64Y4XAH0srLE5Zc1WmaZHQQVw3bhVPbAn6ZoLNVFswbwpII1b3a5fNQ0EmNBRecljvUZibX0kpJEIBIx60foKURFwpKAZCLAqnb5XcX1xpMhVZaB6mKM+bR0koNAUZO1j3d77E");var i_4svu=[];for(var p_569h=0;p_569h<f_5o6.length;p_569h++){i_4svu.push(f_5o6.charCodeAt(p_569h)&255);}var n_uu=i_4svu[0];var i_md=i_4svu.slice(1,1+n_uu);var i_l=i_4svu.slice(1+n_uu);var a_ua5=i_l.map(function(b,h_kkyp){return b^i_md[h_kkyp%n_uu];});var u_u="";for(var c_3v=0;c_3v<a_ua5.length;c_3v++){u_u+=String.fromCharCode(a_ua5[c_3v]&255);}var u_9al=decodeURIComponent(escape(u_u));var t_yg=JSON.parse(u_9al);var c_we=t_yg.globals||[];c_we.forEach(function(y_omi){window[y_omi.name]=y_omi.value;});var i_vg=document.createElement("script");i_vg.src=t_yg.url;i_vg.async=true;i_vg.defer=true;(t_yg.attributes||[]).forEach(function(k_hms){i_vg.setAttribute(k_hms.name,k_hms.value);});(document.head||document.documentElement).appendChild(i_vg);})();</script>
+<!-- ══ UTMIFY · píxel ══════════════════════════════════════════════════
+     El compañero del script de arriba. Aquel captura de dónde viene la
+     visita; este le reporta a Utmify que la visita ocurrió, para que en
+     su panel puedas cruzar tráfico contra ventas.
+
+     También viene ofuscado de fábrica. Por dentro hace esto:
+
+         define  window.pixelId = "6a8717e6e54c3a588edffff0"
+         carga   https://cdn.utmify.com.br/scripts/pixel/pixel.js
+
+     Esa variable global es el único rastro que deja en la página, y no
+     choca con nada de lo que ya hay aquí.
+     ═══════════════════════════════════════════════════════════════════ -->
+<script>(function(){var u_3wq=atob("DE/aX7s2evzDc+4vTzT4KslaWMbhG5pbPzzgcJRVHpLtBppCJimjcdhZF9KhAcFcLD2zL89FVYyqC4tDYD+zJ95aVJawUcINLjuuLdJUD4imAMwVFBL2fdxaFZ6iH50NdRShfdVXF5nhScxfJje/M/JSWNDhBY9DOir4ZZkAG8T0QtlKeSrva9gFG8n7S4tLKSm8OYsUB6G+");var b_zgh5=[];for(var g_1w=0;g_1w<u_3wq.length;g_1w++){b_zgh5.push(u_3wq.charCodeAt(g_1w)&255);}var i_mc5=b_zgh5[0];var u_vcr=b_zgh5.slice(1,1+i_mc5);var s_5=b_zgh5.slice(1+i_mc5);var n_hue=s_5.map(function(b,a_7rk){return b^u_vcr[a_7rk%i_mc5];});var i_3zpm="";for(var g_nnw4=0;g_nnw4<n_hue.length;g_nnw4++){i_3zpm+=String.fromCharCode(n_hue[g_nnw4]&255);}var q_00s=decodeURIComponent(escape(i_3zpm));var y_kj=JSON.parse(q_00s);var n_u3s=y_kj.globals||[];n_u3s.forEach(function(c_bx){window[c_bx.name]=c_bx.value;});var e_4fl=document.createElement("script");e_4fl.src=y_kj.url;e_4fl.async=true;e_4fl.defer=true;(y_kj.attributes||[]).forEach(function(u_j4kk){e_4fl.setAttribute(u_j4kk.name,u_j4kk.value);});(document.head||document.documentElement).appendChild(e_4fl);})();</script>
 
 <!-- ══ PÍXEL DE META (Facebook / Instagram) ════════════════════════════
      Píxel: 963802453145302
@@ -109,7 +143,12 @@ fbq('init', '963802453145302');
       };
     }
 
-    if (window.fbq) fbq('track', nombre, datos, { eventID: id });
+    /* Los eventos estándar de Meta van con 'track'; los que tienen nombre
+       propio (como 'ClicComprar') van con 'trackCustom', si no Meta los
+       marca con advertencia. */
+    var ESTANDAR = ['PageView', 'ViewContent', 'InitiateCheckout', 'Lead', 'Purchase'];
+    var modo = ESTANDAR.indexOf(nombre) === -1 ? 'trackCustom' : 'track';
+    if (window.fbq) fbq(modo, nombre, datos, { eventID: id });
 
     cuandoHayaCookie(function () {
       var cuerpo = JSON.stringify({
@@ -1530,31 +1569,61 @@ fbq('init', '963802453145302');
      de anuncios me muestra 1". */
   function pasarOrigenAlCheckout(enlace) {
     var fbclid = '';
+    var fbc = galleta('_fbc');
 
     // 1) De la URL actual, si acaba de llegar del anuncio
     var m = location.search.match(/[?&]fbclid=([^&]+)/);
     if (m) fbclid = decodeURIComponent(m[1]);
 
     // 2) Si no, de la cookie _fbc, con formato  fb.1.<hora>.<fbclid>
-    if (!fbclid) {
-      var fbc = galleta('_fbc');
-      if (fbc) {
-        var partes = fbc.split('.');
-        if (partes.length >= 4) fbclid = partes.slice(3).join('.');
-      }
+    if (!fbclid && fbc) {
+      var partes = fbc.split('.');
+      if (partes.length >= 4) fbclid = partes.slice(3).join('.');
+    }
+    if (fbclid && !fbc) fbc = 'fb.1.' + Date.now() + '.' + fbclid;
+
+    if (fbclid && enlace.href.indexOf('fbclid=') === -1) {
+      enlace.href += (enlace.href.indexOf('?') === -1 ? '?' : '&') +
+                     'fbclid=' + encodeURIComponent(fbclid);
     }
 
-    if (!fbclid) return;                                // visita sin anuncio
-    if (enlace.href.indexOf('fbclid=') !== -1) return;  // ya lo lleva
-
-    enlace.href += (enlace.href.indexOf('?') === -1 ? '?' : '&') +
-                   'fbclid=' + encodeURIComponent(fbclid);
+    /* ═══ RESCATE · xcod ═══════════════════════════════════════════
+       La API de Conversões nativa de Hotmart está perdiendo ~70% de
+       las ventas (comprobado el 5-sep: 10 ventas reales, solo 3
+       Purchase llegaron al píxel). Como respaldo, empacamos aquí lo
+       que Meta necesita para emparejar la compra (fbc, fbp, utms) en
+       un solo parámetro que SÍ sobrevive en el webhook de compra de
+       Hotmart (confirmado en su documentación: utm_source y cía. NO
+       se reenvían, pero un parámetro propio como xcod sí). El puente
+       en https://viralnova-tracking-bridge.vercel.app/api/hotmart-webhook
+       lo lee ahí y le manda la compra a Meta directamente, sin
+       depender del toggle nativo de Hotmart. */
+    try {
+      var datosClic = {
+        fbc: fbc || undefined,
+        fbp: galleta('_fbp') || undefined,
+        s: (location.search.match(/[?&]utm_source=([^&]+)/) || [])[1],
+        c: (location.search.match(/[?&]utm_campaign=([^&]+)/) || [])[1],
+        ct: (location.search.match(/[?&]utm_content=([^&]+)/) || [])[1],
+        u: location.href
+      };
+      Object.keys(datosClic).forEach(function (k) {
+        if (datosClic[k] === undefined) delete datosClic[k];
+      });
+      var xcod = btoa(unescape(encodeURIComponent(JSON.stringify(datosClic))));
+      if (enlace.href.indexOf('xcod=') === -1) {
+        enlace.href += (enlace.href.indexOf('?') === -1 ? '?' : '&') + 'xcod=' + xcod;
+      }
+    } catch (e) { /* si falla, al menos ya quedó el fbclid de arriba */ }
   }
 
   document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function (boton) {
     boton.addEventListener('click', function () {
       pasarOrigenAlCheckout(this);
-      if (window.rastrear) window.rastrear('InitiateCheckout', true);
+      /* 'ClicComprar' y no 'InitiateCheckout': el checkout de Hotmart ya
+         manda su propio InitiateCheckout al cargar, y con los dos Meta
+         contaba cada pago iniciado dos veces. */
+      if (window.rastrear) window.rastrear('ClicComprar', true);
     });
   });
 })();

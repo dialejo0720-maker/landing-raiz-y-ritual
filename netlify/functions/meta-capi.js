@@ -31,7 +31,7 @@ const VERSION = process.env.META_API_VERSION || 'v23.0';
 
 // Solo estos eventos se aceptan. Evita que alguien que descubra la
 // dirección de la función se ponga a inventarle eventos a tu píxel.
-const EVENTOS_VALIDOS = ['PageView', 'InitiateCheckout', 'ViewContent', 'Lead'];
+const EVENTOS_VALIDOS = ['PageView', 'InitiateCheckout', 'ViewContent', 'Lead', 'ClicComprar'];
 
 function responder(codigo, datos) {
   return {
