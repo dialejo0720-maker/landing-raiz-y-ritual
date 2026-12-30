@@ -858,6 +858,14 @@ fbq('init', '963802453145302');
     document.documentElement.classList.add('js-anim');
   }
 </script>
+<style>
+  /* version corta */
+  .price-grid{grid-template-columns:1fr !important;max-width:520px;margin-left:auto;margin-right:auto;}
+  section{padding:40px 0;}
+  .hero{padding:22px 0 30px;}
+  .hero h1{margin-top:8px;}
+  .hero-visual{margin-top:22px;}
+</style>
 </head>
 <body>
 
@@ -871,10 +879,6 @@ fbq('init', '963802453145302');
     <span class="eyebrow sans">Método Raíz y Ritual™ · 12 cuadernillos + 26 actos simbólicos</span>
     <h1>No naciste así.<br>Algo pasó, y tu cuerpo <em>todavía lo recuerda</em>.</h1>
     <p class="sub">Muchas veces el patrón que se repite con la pareja, con mamá o con papá empezó hace muchos años. Con Raíz y Ritual lo escribes y lo sueltas con un acto simbólico, en tu casa y a tu ritmo.</p>
-    <div class="hero-visual">
-      <img src="assets/img/hero-kit-3.jpg" width="1200" height="1200" fetchpriority="high" decoding="async"
-           alt="Los seis materiales digitales del kit Raíz y Ritual">
-    </div>
     <p class="sans" style="font-size:clamp(24px,4.6vw,32px);font-weight:800;color:var(--ink);margin:22px 0 14px;">
       <span style="color:var(--accent);">$5.90 USD</span>
       <span style="font-size:0.55em;font-weight:600;color:var(--text-soft);margin-left:6px;">pago único</span>
@@ -882,6 +886,55 @@ fbq('init', '963802453145302');
     <a href="https://pay.hotmart.com/F107047685P?off=kj4cfz4z&amp;checkoutMode=10" class="cta-btn big">QUIERO MI KIT →</a>
     <div class="cta-sub">Acceso inmediato · Garantía de 7 días</div>
     <div class="cta-sub" style="margin-top:2px;">🎁 + 2 actos guiados en audio con la voz de Mario Rivera</div>
+    <div class="hero-visual">
+      <img src="assets/img/hero-kit-3.jpg" width="1200" height="1200" fetchpriority="high" decoding="async"
+           alt="Los seis materiales digitales del kit Raíz y Ritual">
+    </div>
+  </div>
+</section>
+
+<section id="testimonios">
+  <div class="wrap-narrow center">
+    <span class="eyebrow sans">Historias reales</span>
+    <p class="lede">Lo que dicen quienes ya empezaron a soltar</p>
+  </div>
+  <div class="wrap">
+    <div class="carrusel">
+      <button class="carrusel-btn prev" type="button" aria-label="Ver testimonio anterior">‹</button>
+
+      <div class="carrusel-pista" id="pistaTesti" tabindex="0" role="region"
+           aria-label="Testimonios de personas que usaron el método">
+        <article class="testi-card">
+          <p class="quote">"Hoy me siento liberada, más cómoda y en paz. Que no lo duden: no se van a arrepentir."</p>
+          <div class="testi-author"><div class="avatar-circle">E</div><div class="who"><b>Ernestina</b><span>Compradora del método</span></div></div>
+        </article>
+        <article class="testi-card">
+          <p class="quote">"Ahora estoy más tranquila, las cosas fluyen y me siento en control conmigo misma."</p>
+          <div class="testi-author"><div class="avatar-circle">S</div><div class="who"><b>Sandra</b><span>Compradora del método</span></div></div>
+        </article>
+        <article class="testi-card">
+          <p class="quote">"Me gustó descubrir las razones de mis conflictos. Sí funciona: me siento mejor de verdad."</p>
+          <div class="testi-author"><div class="avatar-circle">K</div><div class="who"><b>Karina</b><span>Compradora del método</span></div></div>
+        </article>
+        <article class="testi-card">
+          <p class="quote">"Ahora le doy menos importancia a lo que hacen los demás y más a lo mío."</p>
+          <div class="testi-author"><div class="avatar-circle">M</div><div class="who"><b>Mariana</b><span>Compradora del método</span></div></div>
+        </article>
+        <article class="testi-card">
+          <p class="quote">"Hay un material súper ameno, súper aplicable a nuestra vida… Mi vida cambió."</p>
+          <div class="testi-author"><div class="avatar-circle">L</div><div class="who"><b>Luz</b><span>Cali, Colombia</span></div></div>
+        </article>
+
+
+      </div>
+
+      <button class="carrusel-btn next" type="button" aria-label="Ver testimonio siguiente">›</button>
+    </div>
+    <div class="carrusel-puntos" id="puntosTesti"></div>
+    <div class="center" style="margin-top:36px;">
+      <a href="https://pay.hotmart.com/F107047685P?off=kj4cfz4z&amp;checkoutMode=10" class="cta-btn big">QUIERO MI KIT →</a>
+      <div class="cta-sub">Acceso inmediato · Pago único · Garantía de 7 días</div>
+    </div>
   </div>
 </section>
 
@@ -980,16 +1033,6 @@ fbq('init', '963802453145302');
       </div>
     </div>
 
-    <div class="value-table sans">
-      <div class="value-row"><span>Método 12 — Cuadernillos Terapéuticos</span><span class="old">$24</span></div>
-      <div class="value-row"><span>Manual de 26 Actos Simbólicos</span><span class="old">$27</span></div>
-      <div class="value-row"><span>Diario de Transformación Emocional</span><span class="old">$9</span></div>
-      <div class="value-row"><span>El Lenguaje Simbólico de las Velas</span><span class="old">$9</span></div>
-      <div class="value-row"><span>Protocolos SOS Emocional</span><span class="old">$12</span></div>
-      <div class="value-row"><span>Palabras de Medicina</span><span class="old">$7</span></div>
-      <div class="value-row"><span>🎁 Regalo: 2 actos guiados en audio con la voz de Mario Rivera (con papá y con mamá)</span><span class="old">Incluido</span></div>
-      <div class="value-row"><span>Valor total hoy</span><span>$88 → $5.90</span></div>
-    </div>
     <div class="center" style="margin-top:36px;">
       <a href="https://pay.hotmart.com/F107047685P?off=kj4cfz4z&amp;checkoutMode=10" class="cta-btn big">COMPRAR AHORA →</a>
       <div class="cta-sub">Acceso inmediato · Pago único · Garantía de 7 días</div>
@@ -1023,42 +1066,6 @@ fbq('init', '963802453145302');
   </div>
 </section>
 
-<section>
-  <div class="wrap-narrow center">
-    <span class="badge-brand">MÉTODO RAÍZ Y RITUAL™</span>
-    <p class="lede">Un sistema de 4 pasos para sanar de verdad</p>
-    <p style="color:var(--text-soft);font-size:15px;" class="sans">Diseñado para que en menos de 15 minutos al día identifiques tu herida, la proceses por escrito y la sueltes con un acto simbólico concreto.</p>
-  </div>
-  <div class="wrap">
-    <div class="mech-steps">
-      <div class="mech-card">
-        <span class="mech-num">PASO 01</span>
-        <h3>🔍 Identifica la herida</h3>
-        <p>Con los cuadernillos de diagnóstico reconoces cuál de las 5 heridas emocionales (rechazo, abandono, traición, humillación, injusticia) está detrás de tu patrón actual.</p>
-      </div>
-      <div class="mech-card">
-        <span class="mech-num">PASO 02</span>
-        <h3>✍️ Escribe y procesa</h3>
-        <p>La escritura terapéutica de los 12 cuadernillos te ayuda a ordenar la emoción, reducir la ansiedad y entender el origen real del bloqueo.</p>
-      </div>
-      <div class="mech-card">
-        <span class="mech-num">PASO 03</span>
-        <h3>🕯️ Realiza el acto simbólico</h3>
-        <p>Eliges el acto simbólico correspondiente a tu vínculo —pareja, expareja, padre, madre, hijos, hermanos, amigos o contigo mismo— y lo llevas a la acción física.</p>
-      </div>
-      <div class="mech-card">
-        <span class="mech-num">PASO 04</span>
-        <h3>📓 Registra tu evolución</h3>
-        <p>En el Diario de Transformación Emocional anotas cada avance, para ver con claridad cómo tu proceso se transforma semana a semana.</p>
-      </div>
-    </div>
-    <div class="center" style="margin-top:36px;">
-      <a href="https://pay.hotmart.com/F107047685P?off=kj4cfz4z&amp;checkoutMode=10" class="cta-btn big">COMPRAR AHORA →</a>
-      <div class="cta-sub">Acceso inmediato · Pago único · Garantía de 7 días</div>
-    </div>
-  </div>
-</section>
-
 <section id="quienes">
   <div class="wrap-narrow center">
     <span class="eyebrow sans">Quién te acompaña</span>
@@ -1072,81 +1079,6 @@ fbq('init', '963802453145302');
   </div>
 </section>
 
-<section id="testimonios">
-  <div class="wrap-narrow center">
-    <span class="eyebrow sans">Historias reales</span>
-    <p class="lede">Lo que dicen quienes ya empezaron a soltar</p>
-  </div>
-  <div class="wrap">
-    <div class="carrusel">
-      <button class="carrusel-btn prev" type="button" aria-label="Ver testimonio anterior">‹</button>
-
-      <div class="carrusel-pista" id="pistaTesti" tabindex="0" role="region"
-           aria-label="Testimonios de personas que usaron el método">
-        <article class="testi-card">
-          <p class="quote">"Hoy me siento liberada, más cómoda y en paz. Que no lo duden: no se van a arrepentir."</p>
-          <div class="testi-author"><div class="avatar-circle">E</div><div class="who"><b>Ernestina</b><span>Compradora del método</span></div></div>
-        </article>
-        <article class="testi-card">
-          <p class="quote">"Ahora estoy más tranquila, las cosas fluyen y me siento en control conmigo misma."</p>
-          <div class="testi-author"><div class="avatar-circle">S</div><div class="who"><b>Sandra</b><span>Compradora del método</span></div></div>
-        </article>
-        <article class="testi-card">
-          <p class="quote">"Me gustó descubrir las razones de mis conflictos. Sí funciona: me siento mejor de verdad."</p>
-          <div class="testi-author"><div class="avatar-circle">K</div><div class="who"><b>Karina</b><span>Compradora del método</span></div></div>
-        </article>
-        <article class="testi-card">
-          <p class="quote">"Ahora le doy menos importancia a lo que hacen los demás y más a lo mío."</p>
-          <div class="testi-author"><div class="avatar-circle">M</div><div class="who"><b>Mariana</b><span>Compradora del método</span></div></div>
-        </article>
-        <article class="testi-card">
-          <p class="quote">"Hay un material súper ameno, súper aplicable a nuestra vida… Mi vida cambió."</p>
-          <div class="testi-author"><div class="avatar-circle">L</div><div class="who"><b>Luz</b><span>Cali, Colombia</span></div></div>
-        </article>
-
-
-      </div>
-
-      <button class="carrusel-btn next" type="button" aria-label="Ver testimonio siguiente">›</button>
-    </div>
-    <div class="carrusel-puntos" id="puntosTesti"></div>
-    <div class="center" style="margin-top:36px;">
-      <a href="https://pay.hotmart.com/F107047685P?off=kj4cfz4z&amp;checkoutMode=10" class="cta-btn big">QUIERO MI KIT →</a>
-      <div class="cta-sub">Acceso inmediato · Pago único · Garantía de 7 días</div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap-narrow center">
-    <span class="eyebrow sans">¿Es para ti?</span>
-    <p class="lede">Antes de decidir, mira si es para ti</p>
-  </div>
-  <div class="wrap">
-    <div class="who-grid">
-      <div class="who-card yes">
-        <h4>✅ Este kit es para ti si...</h4>
-        <ul>
-          <li>Quieres sanar vínculos con pareja, expareja, padres, hijos, hermanos o amigos.</li>
-          <li>Prefieres un proceso guiado, a tu ritmo, desde casa.</li>
-          <li>Te sientes cómoda combinando escritura reflexiva con símbolos y rituales.</li>
-          <li>Buscas una alternativa accesible a terapias largas o costosas.</li>
-          <li>Estás lista para actuar, no solo para leer.</li>
-        </ul>
-      </div>
-      <div class="who-card no">
-        <h4>🚫 Este kit no es para ti si...</h4>
-        <ul>
-          <li>Buscas una solución mágica sin ningún compromiso de tu parte.</li>
-          <li>Estás atravesando una crisis grave que requiere acompañamiento profesional inmediato.</li>
-          <li>No estás dispuesta a dedicar al menos 15 minutos al día a tu proceso.</li>
-          <li>Esperas resultados sin escribir ni actuar.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="oferta">
   <div class="wrap">
     <div class="price-section">
@@ -1156,11 +1088,6 @@ fbq('init', '963802453145302');
       <!-- En celular se apila: foto arriba, precio abajo.
            Desde 760px se pone en dos columnas. -->
       <div class="price-grid">
-        <div class="price-foto">
-          <img src="assets/img/hero-kit-3.jpg" width="1200" height="1200"
-               loading="lazy" decoding="async"
-               alt="Kit completo Raíz y Ritual: los seis materiales digitales que recibes al comprar">
-        </div>
         <div class="price-detalle">
           <div class="price-box">
             <div class="price-old">$88 USD</div>
@@ -1240,17 +1167,6 @@ fbq('init', '963802453145302');
       <summary>¿Y si siento que no es para mí?</summary>
       <p>Tienes 7 días de garantía incondicional. Si no sientes que te sirve, te devolvemos el 100% de tu dinero.</p>
     </details>
-  </div>
-</section>
-
-<section>
-  <div class="wrap-narrow center">
-    <span class="quote-mark" style="color:var(--primary);">"</span>
-    <p class="lede" style="max-width:560px;">Hoy puedes elegir seguir cargando lo mismo... o empezar a soltar, con la mente y con el cuerpo.</p>
-    <p class="sans" style="color:var(--text-soft);margin-bottom:26px;">No tienes que esperar a tocar fondo para sanar. Raíz y Ritual te acompaña paso a paso hasta que vuelvas a sentirte en paz contigo y con tus vínculos.</p>
-    <!-- Botón directo al checkout de Hotmart (mismo link que los demás). -->
-    <a href="https://pay.hotmart.com/F107047685P?off=kj4cfz4z&amp;checkoutMode=10" class="cta-btn big">QUIERO EMPEZAR MI SANACIÓN →</a>
-    <div class="cta-sub">Pago seguro vía Hotmart · Acceso inmediato · Garantía de 7 días</div>
   </div>
 </section>
 
